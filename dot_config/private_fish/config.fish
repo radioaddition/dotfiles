@@ -67,7 +67,7 @@ if status is-interactive
       ujust --completions fish | source || exit 0
     end
     zoxide init fish | source
-    thefuck --alias | source
+    pay-respects fish --alias fuck | source
 
     # Functions, Aliases, and Abbreviations
     function chezmoi-cd
@@ -80,6 +80,7 @@ if status is-interactive
     abbr --add rustscan "podman run -it --rm --name rustscan rustscan/rustscan:2.1.1"
     abbr --add archive "tar -czvf archive.tar.gz "
     abbr --add extract "tar -xzvf "
+    alias bbic="brew update && brew bundle install --file=$HOME/.config/Brewfile && brew bundle cleanup --file=$HOME/.config/Brewfile && brew upgrade"
 
 
     # Misc variables
