@@ -86,7 +86,8 @@ if status is-interactive
     # Misc variables
     set -Ux HOSTNAME $(hostname)
     set -Ux MANPAGER 'nvim +Man!'
-    export EDITOR='nvim'
+    set -Ux EDITOR 'nvim'
+    set -Ux PATH '$HOME/.local/share/soar/bin:/home/linuxbrew/.linuxbrew/bin:$HOME/.cargo/bin:$PATH'
 
     # Launch tmux by default
     if status is-interactive
