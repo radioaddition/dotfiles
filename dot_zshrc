@@ -1,3 +1,8 @@
+# Run in tmux if nonrecursive
+if command -v tmux-animated >/dev/null 2>&1 && [[ -z "$TMUX" ]]; then
+  tmux-animated attach-session -t default || tmux-animated new-session -s default
+fi
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -16,13 +21,13 @@ autoload -Uz promptinit && promptinit && prompt powerlevel10k
 . /nix/var/nix/profiles/default/etc/profile.d/nix.sh
 . $HOME/.cargo/env
 # eval $(starship init zsh)
-eval $(atuin init zsh)
-# eval $(direnv hook zsh)
-eval $(chezmoi completion zsh)
-eval $(just --completions zsh)
-eval $(ujust --completions zsh)
-eval $(zoxide init zsh)
-# eval $(pay-respects zsh --alias fuck)
+eval "$(atuin init zsh)"
+eval "$(direnv hook zsh)"
+eval "$(chezmoi completion zsh)"
+eval "$(just --completions zsh)"
+eval "$(ujust --completions zsh)"
+eval "$(zoxide init zsh)"
+eval "$(pay-respects zsh --alias fuck)"
 
 # Variables & Aliases
 alias chezmoi-cd="cd $(chezmoi source-path)"
@@ -38,10 +43,6 @@ export HOSTNAME="$(hostname)"
 export MANPAGER='nvim +Man!'
 export EDITOR='nvim'
 export PATH="$HOME/.local/share/soar/bin:/home/linuxbrew/.linuxbrew/bin:$HOME/.cargo/bin:$PATH"
-
-if command -v tmux-animated >/dev/null 2>&1 && [[ -z "$TMUX" ]]; then
-  tmux-animated attach-session -t default || tmux-animated new-session -s default
-fi
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

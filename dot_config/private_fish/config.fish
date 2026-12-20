@@ -92,6 +92,6 @@ if status is-interactive
     # Launch tmux by default
     if status is-interactive
     and not set -q TMUX
-      exec tmux
+      exec tmux-animated
     end
 end
