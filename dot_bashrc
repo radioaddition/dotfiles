@@ -53,11 +53,12 @@ alias run0="run0 -i"
 alias rustscan="podman run -it --rm --name rustscan rustscan/rustscan:2.1.1"
 alias archive="tar -czvf archive.tar.gz "
 alias extract="tar -xzvf "
-alias bbic="brew update && brew bundle install --file=$HOME/.config/Brewfile && brew bundle cleanup --file=$HOME/.config/Brewfile && brew upgrade"
+alias bbic="brew update && brew bundle install --file=$HOME/.config/Brewfile && brew bundle cleanup --file=$HOME/.config/Brewfile --force && brew upgrade"
 
 
 # Misc variables
 export HOSTNAME="$(hostname)"
 export MANPAGER='nvim +Man!'
 export EDITOR='nvim'
-export PATH="$HOME/.local/share/soar/bin:/home/linuxbrew/.linuxbrew/bin:$HOME/.cargo/bin:$(brew --prefix rustup)/bin:$PATH"
+export PATH="$HOME/.local/share/soar/bin:/home/linuxbrew/.linuxbrew/bin:$HOME/.cargo/bin:$PATH"
+export PATH="$(brew --prefix rustup)/bin:$PATH"
