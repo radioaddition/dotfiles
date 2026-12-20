@@ -60,4 +60,4 @@ alias bbic="brew update && brew bundle install --file=$HOME/.config/Brewfile && 
 export HOSTNAME="$(hostname)"
 export MANPAGER='nvim +Man!'
 export EDITOR='nvim'
-export PATH="$HOME/.local/share/soar/bin:/home/linuxbrew/.linuxbrew/bin:$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/.local/share/soar/bin:/home/linuxbrew/.linuxbrew/bin:$HOME/.cargo/bin:$(brew --prefix rustup)/bin:$PATH"
