@@ -1,0 +1,63 @@
+# .bashrc
+
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+
+# User specific environment
+if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
+    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+fi
+export PATH
+
+# Uncomment the following line if you don't like systemctl's auto-paging feature:
+# export SYSTEMD_PAGER=
+
+# User specific aliases and functions
+if [ -d ~/.bashrc.d ]; then
+    for rc in ~/.bashrc.d/*; do
+        if [ -f "$rc" ]; then
+            . "$rc"
+        fi
+    done
+fi
+unset rc
+
+# Run in tmux if nonrecursive
+if command -v tmux-animated >/dev/null 2>&1 && [ -z "$TMUX" ]; then
+  tmux-animated attach-session -t default || tmux-animated new-session -s default
+fi
+
+. "$HOME/.cargo/env"
+. /nix/var/nix/profiles/default/etc/profile.d/nix.sh
+source -- ~/.local/share/blesh/ble.sh
+set -o vi
+
+eval "$(starship init bash)"
+# Transient prompt
+bleopt prompt_ps1_transient=always
+eval "$(atuin init bash)"
+eval "$(direnv hook bash)"
+eval "$(chezmoi completion bash)"
+eval "$(just --completions bash)"
+eval "$(ujust --completions bash)"
+eval "$(zoxide init bash)"
+eval "$(pay-respects bash --alias fuck)"
+
+alias chezmoi-cd="cd $(chezmoi source-path)"
+alias so="exec bash"
+alias ls="eza -al"
+alias cd="z"
+alias run0="run0 -i"
+alias rustscan="podman run -it --rm --name rustscan rustscan/rustscan:2.1.1"
+alias archive="tar -czvf archive.tar.gz "
+alias extract="tar -xzvf "
+alias bbic="brew update && brew bundle install --file=$HOME/.config/Brewfile && brew bundle cleanup --file=$HOME/.config/Brewfile && brew upgrade"
+
+
+# Misc variables
+export HOSTNAME="$(hostname)"
+export MANPAGER='nvim +Man!'
+export EDITOR='nvim'
+export PATH="$HOME/.local/share/soar/bin:/home/linuxbrew/.linuxbrew/bin:$HOME/.cargo/bin:$PATH"
